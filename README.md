@@ -1,5 +1,9 @@
 # 墨读 Markdown
 
+![release](https://img.shields.io/github/v/release/ZhangQiQi123/modu-markdown?style=flat-square)
+![license](https://img.shields.io/github/license/ZhangQiQi123/modu-markdown?style=flat-square)
+![platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS-blue?style=flat-square)
+
 **双击 `.md` 就能舒服地读的桌面 Markdown 阅读器** — 轻量、离线、Windows 与 macOS 双平台。
 
 A lightweight, offline Markdown reader & editor for Windows and macOS. Built with Electron, no framework, no network.
@@ -10,7 +14,7 @@ A lightweight, offline Markdown reader & editor for Windows and macOS. Built wit
 
 ## 下载
 
-到 [**Releases**](releases/latest) 页面取对应文件，不需要注册账号：
+到 [**Releases**](https://github.com/ZhangQiQi123/modu-markdown/releases) 页面取对应文件，不需要注册账号：
 
 | 平台 | 文件 | 安装方式 |
 | --- | --- | --- |
@@ -72,7 +76,7 @@ npm run dist:mac:dmg # 打 macOS .app + dmg（需在 macOS 上，dmg 依赖系�
 
 - 在 **Windows** 上 `npm run dist` 直接可用；在 **Linux** 上交叉构建 Windows 包时，electron-builder 生成卸载器需要 `wine`（本仓库构建时用纯 JS 卸载器路径绕过，见下文「构建备注」）。
 - 图标：`node make-icon.js`（`build/icon.svg` → png / ico）、`node make-icns.js`（`build/icon-1024.png` → `build/icon.icns`）。
-- 推 `v*` 标签（如 `v1.2.0`）会触发 GitHub Actions 自动构建两平台产物并附到 Release，见 [.github/workflows/build.yml](.github/workflows/build.yml)。
+- 推 `v*` 标签（如 `v1.2.0`）会触发 GitHub Actions 自动构建两平台产物并附到 Release，见 [.github/workflows/build.yml](https://github.com/ZhangQiQi123/modu-markdown/blob/main/.github/workflows/build.yml)。
 
 ## 项目结构
 
@@ -122,10 +126,12 @@ modu-markdown/
 
 ## 参与
 
-- 遇到问题或有建议，欢迎开 [Issue](issues)，附上系统版本、文件类型和复现步骤。
+- 遇到问题或有建议，欢迎开 [Issue](https://github.com/ZhangQiQi123/modu-markdown/issues)，附上系统版本、文件类型和复现步骤。
 - 提 PR 前请先开 Issue 对齐方向；代码风格跟现有文件保持一致（无框架、原生 DOM、中文注释）。
 - 示例文档在 `示例工作区/`，改了渲染逻辑请顺手跑一遍。
 
 ## License
 
 [MIT](LICENSE)。第三方组件（Electron、Marked、highlight.js、DOMPurify 等）遵循其各自许可。
+
+> （注：部分内容由豆包 AI 生成）
