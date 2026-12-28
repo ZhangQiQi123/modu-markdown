@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy"
+        content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: mdlocal: https: http:; font-src 'self' data:; connect-src 'self' mdlocal:;">
+  <title>墨读 Markdown</title>
+  <link rel="stylesheet" href="app.css">
+  <link rel="stylesheet" href="doc.css">
+  <link rel="stylesheet" href="vendor/hljs-github.min.css" id="hljsLight">
+  <link rel="stylesheet" href="vendor/hljs-github-dark.min.css" id="hljsDark" disabled>
+</head>
+<body data-theme="light" class="no-ws">
+
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h6a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12M4 6h.01M4 12h.01M4 18h.01" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path d="m4 20 4-1 9.5-9.5a2.1 2.1 0 0 0-3-3L5 16l-1 4Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5v-15Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 20.5A2.5 2.5 0 0 1 6.5 18H19v3H6.5A2.5 2.5 0 0 1 4 20.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 2.5v2.2M12 19.3v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
+  <symbol id="i-export" viewBox="0 0 24 24"><path d="M12 3v11m0 0 4-4m-4 4-4-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M7 3h7l5 5v13H7V3Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M14 3v5h5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+  <symbol id="i-chevron-up" viewBox="0 0 24 24"><path d="m6 14 6-6 6 6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="m6 10 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="m10 6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 11.5a8 8 0 1 0-2.6 6.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M20 4.5v5h-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="m16 16 4 4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+</svg>
+
+<div id="app">
+
+  <header id="toolbar">
+    <button id="btnOpen" class="tb-btn" title="打开 Markdown 文件（Ctrl+O）">
+      <svg class="ico"><use href="#i-doc"/></svg><span>文件</span>
+    </button>
+
+    <button id="btnOpenFolder" class="tb-btn" title="打开文件夹作为工作区（Ctrl+Shift+O）">
+      <svg class="ico"><use href="#i-folder"/></svg><span>文件夹</span>
+    </button>
+
+    <div class="tb-sep"></div>
+
+    <div class="segmented" id="modeSwitch" role="tablist">
+      <button class="seg-btn is-active" data-mode="read" title="阅读模式（Ctrl+E）">
+        <svg class="ico"><use href="#i-book"/></svg><span>阅读</span>
+      </button>
+      <button class="seg-btn" data-mode="edit" title="编辑模式（Ctrl+E）">
+        <svg class="ico"><use href="#i-pen"/></svg><span>编辑</span>
+      </button>
+    </div>
+
+    <button id="btnToc" class="tb-btn icon-only is-active" title="显示 / 隐藏目录（Ctrl+B）">
+      <svg class="ico"><use href="#i-list"/></svg>
+    </button>
+
+    <button id="btnWsToggle" class="tb-btn icon-only" title="显示 / 隐藏工作区（Ctrl+Shift+B）">
+      <svg class="ico"><use href="#i-folder"/></svg>
+    </button>
+
+    <div class="tb-title">
+      <span id="fileName">未打开文件</span>
+      <span id="dirtyDot" class="dirty-dot" hidden></span>
+    </div>
+
+    <div class="tb-actions">
+      <div class="zoom-group">
+        <button id="btnZoomOut" class="tb-btn icon-only" title="缩小字号（Ctrl+-）">A<span class="sub">−</span></button>
+        <span id="zoomLabel" class="zoom-label">100%</span>
+        <button id="btnZoomIn" class="tb-btn icon-only" title="放大字号（Ctrl+=）">A<span class="sup">+</span></button>
+      </div>
+      <button id="btnTheme" class="tb-btn icon-only" title="切换主题（浅色 / 深色 / 跟随系统）">
+        <svg class="ico"><use href="#i-sun" id="themeIcon"/></svg>
+      </button>
+      <div class="dropdown">
+        <button id="btnExport" class="tb-btn" title="导出">
+          <svg class="ico"><use href="#i-export"/></svg><span>导出</span>
+        </button>
+        <div class="menu-pop" id="exportMenu" hidden>
+          <button data-export="html">导出为 HTML 文件…</button>
+          <button data-export="pdf">导出为 PDF 文件…</button>
+          <div class="menu-sep"></div>
+          <button data-export="reveal">在文件夹中显示</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main id="workspace">
+    <aside id="wsPane">
+      <div class="ws-head">
+        <span class="ws-title" id="wsTitle" title="工作区">工作区</span>
+        <span class="ws-tools">
+          <button id="btnWsRefresh" class="ws-btn" title="重新扫描文件夹">
+            <svg class="ico"><use href="#i-refresh"/></svg>
+          </button>
+          <button id="btnWsClose" class="ws-btn" title="关闭工作区">
+            <svg class="ico"><use href="#i-close"/></svg>
+          </button>
+        </span>
+      </div>
+      <div class="ws-search">
+        <svg class="ico ws-search-ico"><use href="#i-search"/></svg>
+        <input id="wsFilter" type="search" placeholder="筛选文件名" spellcheck="false">
+      </div>
+      <div class="ws-meta" id="wsMeta"></div>
+      <nav id="wsList" class="ws-list"></nav>
+      <div class="ws-foot">
+        <button id="btnWsOther" class="link-btn">打开其他文件夹…</button>
+      </div>
+    </aside>
+
+    <section id="editorPane" hidden>
+      <textarea id="editor" spellcheck="false" placeholder="在这里编辑 Markdown…"></textarea>
+    </section>
+
+    <section id="viewer">
+      <div id="scrollInner">
+        <article id="doc" class="markdown-body" hidden></article>
+
+        <section id="welcome">
+          <div class="welcome-card">
+            <img class="welcome-logo" src="assets/icon.png" alt="墨读 Markdown">
+            <h1>墨读 Markdown</h1>
+            <p class="welcome-sub">轻量的 Markdown 阅读与编辑工具</p>
+            <div class="welcome-btns">
+              <button id="welcomeOpen" class="btn-primary">打开 Markdown 文件…</button>
+              <button id="welcomeOpenFolder" class="btn-ghost">打开文件夹…</button>
+            </div>
+            <p class="welcome-hint">也可以把 <code>.md</code> 文件或整个文件夹直接拖进窗口</p>
+
+            <div class="recent-block" id="recentBlock" hidden>
+              <div class="recent-head">
+                <span>最近打开</span>
+                <button id="clearRecent" class="link-btn">清空</button>
+              </div>
+              <ul id="recentList"></ul>
+            </div>
+
+            <div class="key-hints">
+              <span><kbd>Ctrl</kbd>+<kbd>O</kbd> 打开文件</span>
+              <span><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>O</kbd> 打开文件夹</span>
+              <span><kbd>Ctrl</kbd>+<kbd>E</kbd> 编辑</span>
+              <span><kbd>Ctrl</kbd>+<kbd>S</kbd> 保存</span>
+              <span><kbd>Ctrl</kbd>+<kbd>F</kbd> 查找</span>
+            </div>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <aside id="tocPane">
+      <div class="toc-title">目录</div>
+      <nav id="tocList" class="toc-list"></nav>
+    </aside>
+  </main>
+
+  <footer id="statusbar">
+    <span id="statusPath" class="status-path" title="">未打开文件</span>
+    <span class="status-right">
+      <span id="statusWords">0 字</span>
+      <span class="dot-sep">·</span>
+      <span id="statusLines">0 行</span>
+      <span class="dot-sep">·</span>
+      <span id="statusCursor">第 1 行，第 1 列</span>
+      <span class="dot-sep">·</span>
+      <span id="statusEncoding">UTF-8</span>
+      <span class="dot-sep">·</span>
+      <span id="statusState">就绪</span>
+    </span>
+  </footer>
+
+  <div id="findbar" hidden>
+    <input id="findInput" type="text" placeholder="在文档中查找" spellcheck="false">
+    <span id="findCount" class="find-count">0/0</span>
+    <button id="findPrev" class="find-btn" title="上一个（Shift+Enter）">
+      <svg class="ico"><use href="#i-chevron-up"/></svg>
+    </button>
+    <button id="findNext" class="find-btn" title="下一个（Enter）">
+      <svg class="ico"><use href="#i-chevron-down"/></svg>
+    </button>
+    <button id="findClose" class="find-btn" title="关闭（Esc）">
+      <svg class="ico"><use href="#i-close"/></svg>
+    </button>
+  </div>
+
+  <div id="toastRoot"></div>
+</div>
+
+<script src="vendor/marked.min.js"></script>
+<script src="vendor/purify.min.js"></script>
+<script src="vendor/highlight.min.js"></script>
+<script src="renderer.js"></script>
+</body>
+</html>

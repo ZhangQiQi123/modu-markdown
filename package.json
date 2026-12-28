@@ -1,0 +1,117 @@
+{
+  "name": "modu-markdown",
+  "productName": "墨读 Markdown",
+  "version": "1.2.0",
+  "description": "轻量的 Windows Markdown 阅读与编辑工具：工作区文件夹浏览、GFM 渲染、目录导航、代码高亮、编辑保存、导出 HTML / PDF",
+  "main": "src/main.js",
+  "author": "MoDu",
+  "license": "MIT",
+  "private": true,
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win --x64",
+    "dist:dir": "electron-builder --win --x64 --dir",
+    "dist:mac": "electron-builder --mac",
+    "dist:mac:dmg": "electron-builder --mac dmg zip"
+  },
+  "devDependencies": {
+    "electron": "^45.8.2",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2",
+    "png-to-ico": "^3.0.2",
+    "resedit": "^3.1.1",
+    "sharp": "^0.35.6",
+    "dompurify": "^3.5.2",
+    "highlight.js": "^11.13.0",
+    "marked": "^18.4.4"
+  },
+  "dependencies": {
+    "iconv-lite": "^0.7.3"
+  },
+  "build": {
+    "appId": "com.modu.markdown",
+    "productName": "墨读 Markdown",
+    "copyright": "Copyright © 2026 MoDu",
+    "asar": true,
+    "compression": "maximum",
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "files": [
+      "src/**/*",
+      "package.json",
+      "!**/*.map"
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "icon": "build/icon.ico",
+      "executableName": "MoDuMarkdown",
+      "requestedExecutionLevel": "asInvoker",
+      "artifactName": "MoDu-Markdown-Setup-${version}-x64.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowElevation": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "墨读 Markdown",
+      "runAfterFinish": true,
+      "deleteAppDataOnUninstall": false,
+      "installerLanguages": [
+        "zh_CN"
+      ],
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "installerHeaderIcon": "build/icon.ico",
+      "license": "build/license.txt",
+      "include": "build/installer.nsh",
+      "artifactName": "墨读Markdown-Setup-${version}-x64.${ext}"
+    },
+    "fileAssociations": [
+      {
+        "ext": [
+          "md",
+          "markdown",
+          "mdown",
+          "mkd",
+          "mdx"
+        ],
+        "name": "Markdown 文档",
+        "description": "Markdown 文档",
+        "icon": "build/icon.ico",
+        "role": "Editor"
+      }
+    ],
+    "electronLanguages": [
+      "zh-CN",
+      "en-US"
+    ],
+    "mac": {
+      "target": [
+        {
+          "target": "zip",
+          "arch": [
+            "x64",
+            "arm64"
+          ]
+        }
+      ],
+      "category": "public.app-category.productivity",
+      "icon": "build/icon.icns",
+      "darkModeSupport": true,
+      "hardenedRuntime": false,
+      "minimumSystemVersion": "11.0",
+      "artifactName": "墨读Markdown-${version}-${arch}.${ext}"
+    }
+  }
+}

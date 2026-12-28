@@ -1,0 +1,378 @@
+/* ==================================================================
+   墨读 Markdown —— 文档排版样式
+   既用于应用内预览，也整份内联进导出的 HTML / PDF
+   （--text 等变量在应用内由主题提供；独立导出时使用括号里的默认值）
+   ================================================================== */
+
+.markdown-body {
+  --doc-text: var(--text, #1f2328);
+  --doc-muted: var(--text-muted, #656d76);
+  --doc-faint: var(--text-faint, #8c959f);
+  --doc-border: var(--border, #d8dee4);
+  --doc-border-soft: var(--border, #eaeef2);
+  --doc-code-bg: var(--panel-2, #f6f8fa);
+  --doc-accent: var(--accent, #5b4be8);
+  --doc-accent-soft: var(--accent-soft, rgba(91, 75, 232, 0.10));
+  --doc-size: 16px;
+  --doc-font: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei UI",
+              "Microsoft YaHei", "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", sans-serif;
+  --doc-mono: "Cascadia Code", "JetBrains Mono", "Fira Code", Consolas,
+              "SF Mono", "Courier New", monospace;
+
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 46px 56px 160px;
+  font-family: var(--doc-font);
+  font-size: var(--doc-size);
+  line-height: 1.76;
+  color: var(--doc-text);
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  user-select: text;
+  -webkit-font-smoothing: antialiased;
+}
+
+.markdown-body[hidden] { display: none; }
+
+/* ------------------------------ 标题 ------------------------------ */
+
+.markdown-body h1,
+.markdown-body h2,
+.markdown-body h3,
+.markdown-body h4,
+.markdown-body h5,
+.markdown-body h6 {
+  margin: 1.6em 0 0.65em;
+  font-weight: 650;
+  line-height: 1.35;
+  color: var(--doc-text);
+  scroll-margin-top: 16px;
+  position: relative;
+}
+
+.markdown-body h1 {
+  font-size: 1.92em;
+  letter-spacing: -0.012em;
+  padding-bottom: 0.32em;
+  border-bottom: 1px solid var(--doc-border);
+}
+
+.markdown-body h2 {
+  font-size: 1.42em;
+  letter-spacing: -0.008em;
+  padding-bottom: 0.28em;
+  border-bottom: 1px solid var(--doc-border-soft);
+}
+
+.markdown-body h3 { font-size: 1.2em; }
+.markdown-body h4 { font-size: 1.05em; }
+
+.markdown-body h5,
+.markdown-body h6 {
+  font-size: 0.98em;
+  color: var(--doc-muted);
+}
+
+.markdown-body > *:first-child { margin-top: 0 !important; }
+
+/* ------------------------------ 段落与文本 ------------------------------ */
+
+.markdown-body p {
+  margin: 0 0 1em;
+}
+
+.markdown-body a {
+  color: var(--doc-accent);
+  text-decoration: none;
+  border-bottom: 1px solid color-mix(in srgb, var(--doc-accent) 38%, transparent);
+  transition: border-color .12s ease, color .12s ease;
+  cursor: pointer;
+}
+
+.markdown-body a:hover {
+  border-bottom-color: var(--doc-accent);
+}
+
+.markdown-body strong { font-weight: 650; }
+.markdown-body em { font-style: italic; }
+.markdown-body del { color: var(--doc-muted); }
+
+.markdown-body hr {
+  height: 1px;
+  margin: 2.2em 0;
+  border: 0;
+  background: var(--doc-border);
+}
+
+/* ------------------------------ 列表 ------------------------------ */
+
+.markdown-body ul,
+.markdown-body ol {
+  margin: 0 0 1em;
+  padding-left: 1.7em;
+}
+
+.markdown-body li { margin: 0.28em 0; }
+
+.markdown-body li > p { margin: 0.4em 0; }
+
+.markdown-body li > ul,
+.markdown-body li > ol { margin: 0.3em 0 0.3em; }
+
+.markdown-body ul ul,
+.markdown-body ol ol,
+.markdown-body ul ol,
+.markdown-body ol ul { margin-bottom: 0.2em; }
+
+.markdown-body input[type="checkbox"] {
+  margin: 0 0.5em 0.18em 0;
+  vertical-align: middle;
+  accent-color: var(--doc-accent);
+  width: 14px;
+  height: 14px;
+}
+
+.markdown-body li.task-list-item { list-style: none; margin-left: -1.4em; }
+.markdown-body li.task-list-item > p { display: inline; }
+
+/* marked 不会给任务项加 class，用 :has 兜底 */
+.markdown-body li:has(> input[type="checkbox"]) {
+  list-style: none;
+  margin-left: -1.35em;
+}
+
+/* ------------------------------ 引用 ------------------------------ */
+
+.markdown-body blockquote {
+  margin: 0 0 1em;
+  padding: 0.7em 1.1em;
+  border-left: 3px solid var(--doc-accent);
+  border-radius: 0 6px 6px 0;
+  background: var(--doc-accent-soft);
+  color: var(--doc-muted);
+}
+
+.markdown-body blockquote > :last-child { margin-bottom: 0; }
+.markdown-body blockquote > :first-child { margin-top: 0; }
+
+/* ------------------------------ 代码 ------------------------------ */
+
+.markdown-body code {
+  padding: 0.16em 0.42em;
+  margin: 0;
+  font-family: var(--doc-mono);
+  font-size: 0.875em;
+  background: var(--doc-code-bg);
+  border-radius: 5px;
+  white-space: break-spaces;
+}
+
+.markdown-body pre {
+  position: relative;
+  margin: 0 0 1.15em;
+  padding: 15px 18px;
+  overflow: auto;
+  background: var(--doc-code-bg);
+  border: 1px solid var(--doc-border-soft);
+  border-radius: 10px;
+  line-height: 1.62;
+}
+
+.markdown-body pre code {
+  display: block;
+  padding: 0;
+  background: transparent;
+  border-radius: 0;
+  font-size: 0.855em;
+  white-space: pre;
+  overflow-wrap: normal;
+}
+
+.markdown-body pre::-webkit-scrollbar { height: 9px; }
+
+.copy-btn {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  height: 24px;
+  padding: 0 9px;
+  border: 1px solid var(--doc-border);
+  border-radius: 6px;
+  background: var(--bg, #fff);
+  color: var(--doc-muted);
+  font-family: var(--doc-font);
+  font-size: 11.5px;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity .14s ease, color .14s ease, border-color .14s ease;
+}
+
+.markdown-body pre:hover .copy-btn { opacity: 1; }
+.copy-btn:hover { color: var(--doc-accent); border-color: var(--doc-accent); }
+
+/* 代码块右上角的语言标记：默认显示，鼠标移入时让位给「复制」按钮 */
+.lang-label {
+  position: absolute;
+  top: 9px;
+  right: 13px;
+  font-family: var(--doc-mono);
+  font-size: 10.5px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--doc-faint);
+  pointer-events: none;
+  opacity: 0.85;
+  transition: opacity .14s ease;
+}
+
+.markdown-body pre:hover .lang-label { opacity: 0; }
+
+/* 行内代码中的高亮标记保持背景透明 */
+.markdown-body pre code.hljs { background: transparent; padding: 0; }
+
+/* ------------------------------ 表格 ------------------------------ */
+
+.table-wrap {
+  margin: 0 0 1.15em;
+  overflow-x: auto;
+  border-radius: 8px;
+}
+
+.markdown-body table {
+  border-collapse: collapse;
+  border-spacing: 0;
+  display: table;
+  width: auto;
+  max-width: 100%;
+  font-size: 0.94em;
+}
+
+.markdown-body table th,
+.markdown-body table td {
+  padding: 7px 14px;
+  border: 1px solid var(--doc-border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.markdown-body table th {
+  background: var(--doc-code-bg);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.markdown-body table tr:nth-child(2n) td {
+  background: color-mix(in srgb, var(--doc-code-bg) 55%, transparent);
+}
+
+/* ------------------------------ 图片 ------------------------------ */
+
+.markdown-body img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 6px;
+  vertical-align: middle;
+}
+
+.markdown-body img.img-broken {
+  display: inline-block;
+  min-width: 120px;
+  min-height: 40px;
+  padding: 8px 10px;
+  border: 1px dashed var(--doc-border);
+  border-radius: 6px;
+  background: var(--doc-code-bg);
+  color: var(--doc-faint);
+  font-size: 12px;
+  font-style: italic;
+}
+
+/* ------------------------------ 其他标记 ------------------------------ */
+
+.markdown-body kbd {
+  display: inline-block;
+  padding: 0.1em 0.45em;
+  border: 1px solid var(--doc-border);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  background: var(--doc-code-bg);
+  font-family: var(--doc-mono);
+  font-size: 0.82em;
+  line-height: 1.5;
+  color: var(--doc-text);
+}
+
+.markdown-body sup,
+.markdown-body sub { font-size: 0.75em; line-height: 0; }
+
+.markdown-body mark {
+  padding: 0.08em 0.24em;
+  border-radius: 3px;
+  background: color-mix(in srgb, #ffd43b 62%, transparent);
+  color: inherit;
+}
+
+.markdown-body ::selection {
+  background: color-mix(in srgb, var(--doc-accent) 26%, transparent);
+}
+
+.markdown-body .heading-anchor {
+  position: absolute;
+  left: -0.85em;
+  padding-right: 0.3em;
+  border: 0;
+  color: var(--doc-faint);
+  opacity: 0;
+  font-weight: 400;
+  text-decoration: none;
+}
+
+.markdown-body h1:hover .heading-anchor,
+.markdown-body h2:hover .heading-anchor,
+.markdown-body h3:hover .heading-anchor,
+.markdown-body h4:hover .heading-anchor { opacity: 1; }
+
+/* ------------------------------ 导出 / 打印 ------------------------------ */
+
+body.export-body {
+  margin: 0;
+  background: #ffffff;
+  color: #1f2328;
+}
+
+body.export-body .markdown-body {
+  max-width: none;
+  padding: 32px 40px 60px;
+}
+
+@media print {
+  @page { margin: 14mm 12mm; }
+
+  body.export-body { background: #fff; }
+
+  body.export-body .markdown-body {
+    padding: 0;
+    font-size: 11.5pt;
+    line-height: 1.65;
+  }
+
+  .copy-btn,
+  .heading-anchor { display: none !important; }
+
+  .markdown-body h1,
+  .markdown-body h2,
+  .markdown-body h3,
+  .markdown-body h4 { break-after: avoid; page-break-after: avoid; }
+
+  .markdown-body pre,
+  .markdown-body table,
+  .markdown-body blockquote,
+  .markdown-body img { break-inside: avoid; page-break-inside: avoid; }
+
+  .markdown-body pre { border: 1px solid #e3e6ea; background: #f7f8fa; }
+
+  .markdown-body a { color: #1a56db; border-bottom: none; }
+
+  .table-wrap { overflow: visible; }
+}
